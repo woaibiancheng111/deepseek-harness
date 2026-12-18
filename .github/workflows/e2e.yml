@@ -25,14 +25,13 @@ name: E2E (real DeepSeek API)
 # The fork/secret model and its public-repo implications are recorded in
 # .agents/notes/implemented/testing/2026-06-19-real-api-e2e-ci.md.
 #
-# This workflow is manual/push/PR only: the nightly schedule was removed because the
-# repo has no DEEPSEEK_API_KEY_EXTERNAL secret, so every scheduled run hard-failed the
-# preflight and mailed a failure notice. Re-add a schedule: block once the secret exists.
+# FORK-ONLY CHANGE: manual dispatch is the only trigger on this fork. This repo
+# has no DEEPSEEK_API_KEY_EXTERNAL secret, so every automatic run (the old nightly
+# schedule, and push/pull_request) hard-failed the preflight below and mailed a
+# failure notice. Upstream still runs this on push and pull_request; re-add those
+# two triggers (and a schedule: block) once the secret exists here.
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
-  pull_request:
 
 # Keep only the newest validation in each workflow/ref, including master
 # pushes, nightly runs, and manual dispatches.
