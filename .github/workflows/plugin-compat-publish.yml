@@ -10,8 +10,11 @@ on:
   workflow_run:
     workflows: [plugin-compat]
     types: [completed]
-  schedule:
-    - cron: '17 3 * * *'
+  # The nightly `schedule: - cron: '17 3 * * *'` was removed: it only drove
+  # prune-previews, and on this fork that job can never succeed because
+  # `deepseek-harness/deepseek-harness-check` is a private action, so every
+  # nightly run failed at "Set up job" with "Unable to resolve action ...
+  # not found" and mailed a failure notice. Nothing else depended on it.
 
 permissions: {}
 
@@ -95,6 +98,8 @@ jobs:
 
   prune-previews:
     name: plugin compatibility preview cleanup
+    # Unreachable without the removed nightly schedule; kept so a future
+    # re-add of `schedule:` restores the job as written.
     if: github.event_name == 'schedule'
     permissions:
       contents: write
